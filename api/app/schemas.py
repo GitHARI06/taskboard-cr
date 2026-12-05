@@ -83,7 +83,7 @@ class TaskOut(BaseModel):
 
 
 class CommentCreate(BaseModel):
-    body: str = Field(min_length=1, max_length=5000)
+    text: str = Field(min_length=1, max_length=5000)
 
 
 class CommentOut(BaseModel):
