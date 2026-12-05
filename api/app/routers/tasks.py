@@ -81,3 +81,12 @@ def delete_task(task_id: int, db: Session = Depends(get_db), user: User = Depend
     db.delete(task)
     db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+def task_summary(task):
+    return {"id": task.id, "title": task.title, "status": task.status}
+
+
+@router.get("/tasks/{task_id}/summary")
+def get_task_summary(task_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    return task_summary(get_task_for(db, task_id, user))
