@@ -23,7 +23,7 @@ def add_comment(
     task_id: int, data: CommentCreate, db: Session = Depends(get_db), user: User = Depends(get_current_user)
 ):
     task = get_task_for(db, task_id, user)
-    comment = Comment(task_id=task.id, author_id=user.id, body=data.text.strip())
+    comment = Comment(task_id=task.id, author_id=user.id, body=data.body.strip())
     db.add(comment)
     for recipient in {task.assignee_id, task.created_by} - {None, user.id}:
         notify(user_id=recipient, message=f"{user.name} commented on {task.title}", db=db)
