@@ -7,6 +7,6 @@ export async function listComments(taskId: number): Promise<Comment[]> {
 }
 
 export async function addComment(taskId: number, body: string): Promise<Comment> {
-  const res = await api.post(`/tasks/${taskId}/comments`, { body });
+  const res = await api.post(`/tasks/${taskId}/comments`, { text: body });
   return res.data;
 }
