@@ -13,7 +13,12 @@ router = APIRouter(tags=["comments"])
 
 
 @router.get("/tasks/{task_id}/comments", response_model=list[CommentOut])
-def list_comments(task_id: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+def list_comments(
+    task_id: int,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+    viewer: User = Depends(get_current_user),
+):
     get_task_for(db, task_id, user)
     return db.scalars(select(Comment).where(Comment.task_id == task_id).order_by(Comment.created_at)).all()
 
